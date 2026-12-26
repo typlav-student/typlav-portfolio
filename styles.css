@@ -103,6 +103,8 @@ h1 span { color: var(--pink); font-weight: 400; }
   margin: calc(21 * var(--u)) auto 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .pooh > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; visibility: hidden; pointer-events: none; }
+/* The paw shake drawing is wider than the others, so it reaches past the box. This keeps his head in the same place. */
+.pooh > img.wide { width: auto; max-width: none; left: 50%; right: auto; translate: -44.6% 0; }
 .pooh > img.on { visibility: visible; }
 /* Click areas */
 .pooh button { position: absolute; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -118,11 +120,14 @@ h1 span { color: var(--pink); font-weight: 400; }
 .h2 { left: -15%; top: 12%; }
 .h3 { left: 113%; top: 26%; width: 9%; }
 .h4 { left: -20%; top: 38%; width: 9%; }
+.h5 { left: 108%; top: 62%; }
+.h6 { left: -20%; top: 68%; }
 .anger { right: -8%; top: -3%; width: 19%; }
-.paw { left: 104%; top: 40%; width: 20%; }
-[data-mood=happy] .heart, [data-mood=angry] .anger, [data-mood=scratch] .anger, [data-mood=shake] .paw { display: block; }
+.paw { left: -17%; top: 84%; width: 14%; }
+[data-mood=happy] .heart, [data-mood=angry] .anger, [data-mood=scratch] .anger, [data-mood=shake] .heart { display: block; }
+[data-mood=happy] :is(.h5, .h6) { display: none; }
 /* After three pets a small paw shows where to click */
-[data-ready][data-mood=default] .paw { display: block; left: -17%; top: 84%; width: 14%; }
+[data-ready][data-mood=default] .paw { display: block; }
 
 /* Dog and cat switch */
 .switch {
@@ -155,6 +160,12 @@ h1 span { color: var(--pink); font-weight: 400; }
   .heart { animation: float .9s steps(5) infinite alternate; }
   .h2, .h3 { animation-delay: -.45s; }
   @keyframes float { to { transform: translateY(-45%); } }
+  /* Hearts circle him during the paw shake */
+  [data-mood=shake] .heart { width: 13%; translate: -50% -50%; animation: orbit 3.6s linear infinite; }
+  [data-mood=shake] :is(.h2, .h4, .h6) { width: 9%; }
+  .fx .h2 { --turn: 1; } .fx .h3 { --turn: 2; } .fx .h4 { --turn: 3; } .fx .h5 { --turn: 4; } .fx .h6 { --turn: 5; }
+  [data-mood=shake] .fx .heart { animation-delay: calc(var(--turn, 0) * -.6s); }
+  @keyframes orbit { 0.0% { left: 124.0%; top: 48.0%; }  6.25% { left: 118.4%; top: 67.1%; }  12.5% { left: 102.3%; top: 83.4%; }  18.75% { left: 78.3%; top: 94.2%; }  25.0% { left: 50.0%; top: 98.0%; }  31.25% { left: 21.7%; top: 94.2%; }  37.5% { left: -2.3%; top: 83.4%; }  43.75% { left: -18.4%; top: 67.1%; }  50.0% { left: -24.0%; top: 48.0%; }  56.25% { left: -18.4%; top: 28.9%; }  62.5% { left: -2.3%; top: 12.6%; }  68.75% { left: 21.7%; top: 1.8%; }  75.0% { left: 50.0%; top: -2.0%; }  81.25% { left: 78.3%; top: 1.8%; }  87.5% { left: 102.3%; top: 12.6%; }  93.75% { left: 118.4%; top: 28.9%; }  100.0% { left: 124.0%; top: 48.0%; } }
   .paw, .anger { animation: pop .5s steps(3) infinite alternate; }
   @keyframes pop { to { transform: scale(1.18); } }
   .scratch.on { animation: slash 2.6s linear; }

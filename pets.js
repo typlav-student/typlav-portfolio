@@ -4,7 +4,7 @@
 {
   const PETS_BEFORE_PAW = 3;
   const CLICKS_BEFORE_SCRATCH = 3;
-  const LASTS = { happy: 1800, shake: 2600, angry: 1800, scratch: 2600 }; // milliseconds
+  const LASTS = { happy: 1800, shake: 3600, angry: 1800, scratch: 2600 }; // milliseconds
   const SAYS = {
     'dog-happy': 'Pooh is happy', 'dog-shake': 'Pooh shakes your hand', 'dog-angry': 'Pooh is angry',
     'cat-angry': 'Kitty is angry', 'cat-scratch': 'Kitty scratches the screen',
