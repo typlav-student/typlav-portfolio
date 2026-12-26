@@ -31,6 +31,9 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .menus, .bar nav { display: flex; }
 .bar nav a { display: flex; align-items: center; height: calc(54 * var(--u)); padding: 0 calc(16 * var(--u)); }
 .bar [aria-current], .bar a:hover, .bar button:hover { background: #000; color: #fff; }
+.logo { position: absolute; left: calc(36 * var(--u)); top: 50%; translate: 0 -50%; padding: calc(9 * var(--u)) calc(4 * var(--u)); }
+.logo img { display: block; width: calc(132 * var(--u)); height: auto; }
+.bar .logo:hover { background: none; }
 .divider { margin: 0 calc(21 * var(--u)) 0 calc(23 * var(--u)); }
 .bar .vibes { margin-left: auto; padding: 0 calc(16 * var(--u)); }
 
@@ -95,6 +98,8 @@ h1 span { color: var(--pink); font-weight: 400; }
   .bar { flex-wrap: wrap; height: auto; padding: 0; font-size: 17px; }
   .bar button { height: 44px; padding: 0 9px; }
   .bar .vibes { padding: 0 12px; }
+  .logo { position: static; translate: none; padding: 10px 8px 10px 12px; }
+  .logo img { width: 88px; }
   .menus { padding-left: 3px; }
   .divider { display: none; }
   .bar nav { order: 1; flex: 0 0 100%; overflow-x: auto; border-top: 1px solid #000; scrollbar-width: none; }
@@ -107,5 +112,6 @@ h1 span { color: var(--pink); font-weight: 400; }
   .icon span { font-size: 26px; margin-top: 12px; }
 }
 @media (max-width: 560px) {
+  .menus { display: none; }
   main { grid-template-columns: 1fr 1fr; }
 }

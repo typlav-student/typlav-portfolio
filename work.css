@@ -51,6 +51,14 @@ main { width: auto; height: auto; padding: calc(88 * var(--u)) 0 calc(150 * var(
 .project p { margin: calc(19 * var(--u)) 0 0; font-size: max(14px, 28 * var(--u)); line-height: 1.63; color: #555; }
 .tags { display: block; margin-top: calc(18 * var(--u)); }
 
+/* Orange button */
+.button {
+  flex: none; padding: calc(20 * var(--u)) calc(41 * var(--u)); border: max(2px, 4 * var(--u)) solid #000; background: #ff591f; color: #111;
+  box-shadow: calc(8 * var(--u)) calc(8 * var(--u)) 0 #000; font: max(19px, 40 * var(--u)) / calc(43 * var(--u)) var(--pixel); white-space: nowrap;
+}
+.button:hover { background: #000; color: #fff; }
+.button:active { transform: translate(calc(4 * var(--u)), calc(4 * var(--u))); box-shadow: calc(4 * var(--u)) calc(4 * var(--u)) 0 #000; }
+
 /* Shortcut icons on the right */
 .rail {
   position: fixed; top: calc(47 * var(--u) + 89 * min(100vw / 2152, 1px)); right: calc(105 * var(--u)); transform: translateX(50%);
@@ -80,6 +88,7 @@ main { width: auto; height: auto; padding: calc(88 * var(--u)) 0 calc(150 * var(
   .projects { padding: 28px 16px 36px; gap: 40px 24px; }
   .project p { font-size: 16px; line-height: 1.55; }
   .title h2 { font-size: 22px; }
+  .button { padding: 13px 22px; font-size: 22px; line-height: 1; }
   .rail { position: static; transform: none; flex-flow: row wrap; justify-content: center; gap: 24px 20px; padding: 0 16px 48px; }
   .rail img { width: 56px; }
   .rail span { margin-top: 10px; font-size: 20px; }

@@ -20,3 +20,9 @@ document.querySelectorAll('.roll').forEach(button => {
     button.setAttribute('aria-expanded', String(!rolled));
   });
 });
+
+// On phones the menu scrolls sideways: start with the current page in view.
+{
+  const here = document.querySelector('.bar [aria-current]');
+  if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.offsetLeft - 12;
+}

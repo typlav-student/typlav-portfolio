@@ -60,13 +60,6 @@ main { padding-top: calc(80 * var(--u)); }
 .cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: calc(217 * var(--u)); padding: calc(40 * var(--u)) calc(50 * var(--u)); background: #ededed; }
 .cta h2 { margin: 0; font-size: max(18px, 39 * var(--u)); line-height: 1.28; color: #111; }
 .cta p { margin: calc(17 * var(--u)) 0 0; font-size: max(14px, 28 * var(--u)); line-height: 1.6; color: #555; }
-.button {
-  flex: none; padding: calc(20 * var(--u)) calc(41 * var(--u)); border: max(2px, 4 * var(--u)) solid #000; background: #ff591f; color: #111;
-  box-shadow: calc(8 * var(--u)) calc(8 * var(--u)) 0 #000; font: max(19px, 43 * var(--u)) / 1 var(--pixel); white-space: nowrap;
-}
-.button:hover { background: #000; color: #fff; }
-.button:active { transform: translate(calc(4 * var(--u)), calc(4 * var(--u))); box-shadow: calc(4 * var(--u)) calc(4 * var(--u)) 0 #000; }
-
 @media (max-width: 1000px) {
   main { padding-top: 28px; }
   .window { width: 100%; left: 0; }
@@ -87,7 +80,6 @@ main { padding-top: calc(80 * var(--u)); }
   .more a { padding: 8px; }
   .cta { flex-wrap: wrap; padding: 24px 20px 30px; }
   .cta p { margin-top: 6px; font-size: 16px; }
-  .button { padding: 13px 22px; font-size: 22px; }
 }
 @media (max-width: 700px) {
   .hero { display: block; min-height: 0; }

@@ -1,0 +1,18 @@
+<svg shape-rendering="crispEdges" width="33" height="9" viewBox="0 0 33 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_82_192)">
+<rect x="1.25" y="4.75" width="32" height="1" fill="#F750A1"/>
+<rect x="1.25" y="5.75" width="32" height="1" fill="#30CFD4"/>
+<rect x="1.25" y="6.75" width="32" height="1" fill="#F4E561"/>
+<path d="M28.25 1.5H29.75V5.25H31.25V1.5H32.75V5.25H32V6H31.25V6.75H29.75V6H29V5.25H28.25V1.5Z" fill="black"/>
+<path d="M25.25 4.5H23.75V6H25.25V4.5ZM23 1.5H26V2.25H26.75V6.75H23V6H22.25V4.5H23V3.75H25.25V2.25H23.75V3H22.25V2.25H23V1.5Z" fill="black"/>
+<path d="M17.25 0H18.75V6H21.75V6.75H17.25V0Z" fill="black"/>
+<path d="M11.25 1.5H15V2.25H15.75V6H15V6.75H12.75V8.25H11.25V1.5ZM14.25 2.25H12.75V6H14.25V2.25Z" fill="black"/>
+<path d="M5.25 1.5H6.75V5.25H8.25V1.5H9.75V7.5H9V8.25H6V7.5H5.25V6.75H6.75V7.5H8.25V6H6V5.25H5.25V1.5Z" fill="black"/>
+<path d="M0.75 0.75H2.25V1.5H3.75V2.25H2.25V6H3.75V6.75H1.5V6H0.75V2.25H0V1.5H0.75V0.75Z" fill="black"/>
+</g>
+<defs>
+<clipPath id="clip0_82_192">
+<rect width="33" height="9" fill="white"/>
+</clipPath>
+</defs>
+</svg>
