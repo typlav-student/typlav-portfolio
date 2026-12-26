@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lavanya</title>
+<meta name="description" content="Portfolio homepage for Lavanya, styled like a retro desktop with a pixel menu bar and pink, teal and yellow icons for Work, Services, Contact and goof. In the middle is Pooh, an interactive pixel-art puppy who reacts when you pet his head or touch his tail.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Pixelify+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="menus">
+    <button type="button" data-soon="File">File</button>
+    <button type="button" data-soon="View">View</button>
+    <button type="button" data-soon="Window">Window</button>
+    <button type="button" data-soon="Special">Special</button>
+  </div>
+  <span class="divider" aria-hidden="true">|</span>
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="work.html">Work</a>
+    <a href="#services" data-soon="Services">Services</a>
+    <a href="#about" data-soon="About">About</a>
+    <a href="#kind-words" data-soon="Kind Words">Kind Words</a>
+    <a href="#contact" data-soon="Contact">Contact</a>
+  </nav>
+  <button type="button" class="vibes" data-soon="Vibes"><span aria-hidden="true">✧</span> Vibes</button>
+</header>
+
+<main id="home">
+  <h1><span>Hi :) I’m</span> Lavanya</h1>
+
+  <section class="card" aria-label="Pooh the puppy">
+    <h2>And this is <span>Pooh</span>&lt;3</h2>
+    <div class="pooh" id="pooh" data-mood="default">
+      <img data-for="default" src="assets/pooh-default.svg" alt="Pooh, a pixel-art puppy with a red bow" draggable="false">
+      <img data-for="happy" src="assets/pooh-happy.svg" alt="" draggable="false">
+      <img data-for="pet" src="assets/pooh-pet.svg" alt="" draggable="false">
+      <img data-for="angry" src="assets/pooh-angry.svg" alt="" draggable="false">
+      <button type="button" class="head" aria-label="Pet Pooh’s head"></button>
+      <button type="button" class="tail" aria-label="Touch Pooh’s tail"></button>
+    </div>
+    <p>You can pet him and he might pawshake if you're lucky :) but don't touch his tail!</p>
+    <span class="sr" id="mood" aria-live="polite"></span>
+  </section>
+
+  <a class="icon work" href="work.html"><img src="assets/icon-work.svg" alt=""><span>Work</span></a>
+  <a class="icon services" href="#services" data-soon="Services"><img src="assets/icon-services.svg" alt=""><span>Services</span></a>
+  <a class="icon contact" href="#contact" data-soon="Contact"><img src="assets/icon-contact.svg" alt=""><span>Contact</span></a>
+  <a class="icon goof" href="#goof" data-soon="goof"><img src="assets/icon-goof.svg" alt=""><span>goof</span></a>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="pooh.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

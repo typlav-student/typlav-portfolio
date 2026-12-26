@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wiz Within | Lavanya</title>
+<meta name="description" content="Project page for Wiz Within, a playground of browser experiments, in Lavanya's portfolio. A retro desktop window shows the summary, client, year and disciplines beside a bright pink cover, then a slideshow of the website design with arrows and square dots.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Pixelify+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="menus">
+    <button type="button" data-soon="File">File</button>
+    <button type="button" data-soon="View">View</button>
+    <button type="button" data-soon="Window">Window</button>
+    <button type="button" data-soon="Special">Special</button>
+  </div>
+  <span class="divider" aria-hidden="true">|</span>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="work.html" aria-current="page">Work</a>
+    <a href="#services" data-soon="Services">Services</a>
+    <a href="#about" data-soon="About">About</a>
+    <a href="#kind-words" data-soon="Kind Words">Kind Words</a>
+    <a href="#contact" data-soon="Contact">Contact</a>
+  </nav>
+  <button type="button" class="vibes" data-soon="Vibes"><span aria-hidden="true">✧</span> Vibes</button>
+</header>
+
+<main>
+  <section class="window">
+    <div class="titlebar">
+      <a class="box" href="work.html" aria-label="Close and go to all projects"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.500 1.500l9 9m0-9l-9 9" stroke="currentColor" stroke-width="3"/></svg></a>
+      <span>Wiz Within</span>
+      <button type="button" class="box roll" aria-expanded="true" aria-label="Roll up window"><b></b></button>
+    </div>
+    <div class="content">
+      <div class="hero">
+        <div class="intro">
+          <span class="tags">UI/UX, Interactive Design</span>
+          <h1>Wiz Within</h1>
+          <p class="lead">An interactive digital playground for curious minds, bringing together playful browser experiments including Snake, an elemental sandbox, Sonic Alchemy, and flock simulation.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Client</dt><dd>Personal Project</dd></div>
+          <div><dt>Year</dt><dd>2025</dd></div>
+          <div><dt>Disciplines</dt><dd>UI/UX, Interactive Design</dd></div>
+        </dl>
+        <img class="cover" src="assets/cover-wiz-within.svg" alt="" style="--cover: #ff22d6; --fit: contain">
+      </div>
+      <div class="carousel" role="region" aria-label="Wiz Within website design">
+        <div class="stage">
+          <ul class="slides" tabindex="0">
+          <li data-name="Homepage"><img src="assets/wiz-within-1.svg" alt="Wiz Within homepage titled Micro Tools, with icons for each of the five tools."></li>
+          <li data-name="Snake Game"><img src="assets/wiz-within-2.svg" alt="Snake game board with WASD controls, current and highest score, and colour theme."></li>
+          <li data-name="Newton’s Crate"><img src="assets/wiz-within-3.svg" alt="Physics crate holding boxes and circles, with gravity and bounce sliders."></li>
+          <li data-name="Elemental Sandbox"><img src="assets/wiz-within-4.svg" alt="Sandbox with falling water and sand dunes, beside a list of elements such as soil, fire and plant."></li>
+          <li data-name="Sonic Alchemy, sine wave"><img src="assets/wiz-within-5.svg" alt="Audio synthesizer pad showing a sine wave, with sine, square, saw and triangle options."></li>
+          <li data-name="Sonic Alchemy, higher pitch"><img src="assets/wiz-within-6.svg" alt="The same synthesizer pad with the sine wave at a higher pitch."></li>
+          <li data-name="Sonic Alchemy, lower volume"><img src="assets/wiz-within-7.svg" alt="The same synthesizer pad with a shorter, quieter sine wave."></li>
+          <li data-name="Sonic Alchemy, square wave"><img src="assets/wiz-within-8.svg" alt="The same synthesizer pad showing a square wave."></li>
+          <li data-name="Flock Simulation"><img src="assets/wiz-within-9.svg" alt="Small birds spread across a dark field, with separation, alignment and cohesion sliders."></li>
+          </ul>
+          <button type="button" class="arrow prev" aria-label="Previous image">←</button>
+          <button type="button" class="arrow next" aria-label="Next image">→</button>
+        </div>
+        <div class="strip"><span class="caption" aria-live="polite">01 / 09 – Homepage</span><div class="dots"><button type="button" aria-label="Go to image 1"></button><button type="button" aria-label="Go to image 2"></button><button type="button" aria-label="Go to image 3"></button><button type="button" aria-label="Go to image 4"></button><button type="button" aria-label="Go to image 5"></button><button type="button" aria-label="Go to image 6"></button><button type="button" aria-label="Go to image 7"></button><button type="button" aria-label="Go to image 8"></button><button type="button" aria-label="Go to image 9"></button></div></div>
+      </div>
+      <nav class="more" aria-label="Projects"><a href="work.html">All projects</a><a href="populate.html">Populate →</a></nav>
+      <div class="cta">
+        <div><h2>Got a project like this?</h2><p>Tell us what you’re working on. We’ll reply with a first plan.</p></div>
+        <a class="button" href="#contact" data-soon="Contact">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside class="rail" aria-label="Shortcuts">
+  <a href="work.html"><img src="assets/icon-work.svg" alt=""><span>Work</span></a>
+  <a href="#services" data-soon="Services"><img src="assets/icon-services.svg" alt=""><span>Services</span></a>
+  <a href="#about" data-soon="About"><img src="assets/icon-about.svg" alt=""><span>About</span></a>
+  <a href="#goof" data-soon="goof"><img src="assets/icon-goof.svg" alt=""><span>goof</span></a>
+  <a href="#contact" data-soon="Contact"><img src="assets/icon-contact.svg" alt=""><span>Contact</span></a>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="carousel.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
