@@ -16,22 +16,18 @@
   --t-ui: 16px;      /* menu bar, homepage icons */
   --t-button: 16px;
   --t-arrow: 20px;
-  --t-sign: 32px;    /* name on the kennel */
-  --t-board: 24px;   /* How to interact? */
-  --t-note: 20px;    /* instruction names */
-  --t-detail: 16px;  /* instruction details */
-  --gap: 16px;
+  --t-sign: 20px;    /* name on the kennel */
+  --t-note: 16px;    /* text on the board */
   --t-hero: 56px;    /* Hi :) I'm Lavanya */
   --t-title: 64px;   /* page titles */
 }
-@media (min-width: 1400px) { :root { --t-sign: 36px; --t-note: 20px; --t-hero: 64px; --t-title: 72px; } }
-@media (min-width: 1700px) { :root { --t-ui: 20px; --t-button: 20px; --t-sign: 44px; --t-board: 32px; --t-note: 24px; --t-detail: 20px; --gap: 20px; --t-hero: 80px; --t-title: 88px; } }
-@media (min-width: 2000px) { :root { --t-ui: 24px; --t-sign: 56px; --t-board: 36px; --t-note: 28px; --t-detail: 20px; --t-hero: 100px; } }
-@media (max-width: 1279px) { :root { --t-note: 16px; --gap: 12px; } }
-@media (max-width: 1199px) { :root { --t-sign: 24px; --t-board: 20px; --t-note: 16px; --t-detail: 12px; --gap: 8px; --t-hero: 44px; --t-title: 48px; } }
-@media (max-width: 1000px) { :root { --t-sign: 36px; --t-board: 28px; --t-note: 20px; --t-detail: 16px; --gap: 16px; --t-hero: 56px; --t-title: 56px; } }
+@media (min-width: 1400px) { :root { --t-hero: 64px; --t-title: 72px; } }
+@media (min-width: 1700px) { :root { --t-ui: 20px; --t-button: 20px; --t-sign: 28px; --t-note: 20px; --t-hero: 80px; --t-title: 88px; } }
+@media (min-width: 2000px) { :root { --t-ui: 24px; --t-sign: 32px; --t-note: 24px; --t-hero: 100px; } }
+@media (max-width: 1199px) { :root { --t-sign: 16px; --t-note: 12px; --t-hero: 44px; --t-title: 48px; } }
+@media (max-width: 1000px) { :root { --t-sign: 20px; --t-note: 16px; --t-hero: 56px; --t-title: 56px; } }
 @media (max-width: 700px) { :root { --t-title: 40px; } }
-@media (max-width: 560px) { :root { --t-hero: 32px; --t-sign: 28px; --t-board: 24px; --gap: 12px; } }
+@media (max-width: 560px) { :root { --t-hero: 32px; --t-sign: 16px; --t-note: 12px; } }
 
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: clip; }
@@ -60,7 +56,8 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .bar .vibes { margin-left: auto; padding: 0 calc(16 * var(--u)); }
 
 /* Desktop */
-main { position: relative; width: calc(2152 * var(--u)); height: calc(1221 * var(--u)); margin: 0 auto; }
+/* As tall as the window, so the pets sit at its bottom left */
+main { position: relative; width: calc(2152 * var(--u)); min-height: max(100vh - 89 * var(--u), 1000 * var(--u)); margin: 0 auto; }
 h1 {
   position: absolute; inset: calc(96 * var(--u)) 0 auto; margin: 0;
   text-align: center; font-size: var(--t-hero); line-height: calc(142 * var(--u)); font-weight: 700;
@@ -81,26 +78,20 @@ h1 span { color: var(--pink); font-weight: 400; }
 .work span, .goof span { padding-inline: calc(24 * var(--u)); }
 @media (hover: hover) { .icon:hover { scale: 1.2; z-index: 2; } }
 .icon:focus-visible { scale: 1.2; z-index: 2; }
-.work     { left: calc(120 * var(--u)); top: calc(230 * var(--u)); }
-.contact  { left: calc(410 * var(--u)); top: calc(400 * var(--u)); }
-.services { left: calc(120 * var(--u)); top: calc(610 * var(--u)); }
-.goof     { left: calc(410 * var(--u)); top: calc(770 * var(--u)); }
+.work     { left: calc(900 * var(--u)); top: calc(310 * var(--u)); }
+.contact  { left: calc(1190 * var(--u)); top: calc(480 * var(--u)); }
+.services { left: calc(1480 * var(--u)); top: calc(310 * var(--u)); }
+.goof     { left: calc(1770 * var(--u)); top: calc(480 * var(--u)); }
 
 /* Pooh */
 .yard { display: contents; }
-.kennel { position: absolute; left: calc(692 * var(--u)); top: calc(236 * var(--u)); width: calc(769 * var(--u)); }
-.board  { position: absolute; left: calc(1474 * var(--u)); top: calc(400 * var(--u)); width: calc(484 * var(--u)); }
+.kennel { position: absolute; left: calc(40 * var(--u)); bottom: calc(24 * var(--u)); width: calc(461 * var(--u)); }
+.board  { position: absolute; left: calc(509 * var(--u)); bottom: calc(24 * var(--u)); width: calc(290 * var(--u)); }
 .house { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
 .kennel h2 { position: absolute; left: 38%; width: 28%; top: 24.4%; translate: 0 -50%; margin: 0; text-align: center; font: 700 var(--t-sign) / 1 var(--pixel); color: #54260f; }
 /* Text on the instruction board */
-.notes { position: absolute; inset: 16.5% 8% 21% 9%; color: #54260f; }
-.notes h3 { margin: 0 0 var(--gap); padding-bottom: calc(var(--gap) * .7); border-bottom: 3px solid #fd7199; text-align: center; font: 700 var(--t-board) / 1 var(--pixel); }
-.notes ul { margin: 0; padding: 0; list-style: none; }
-.notes li { display: grid; grid-template-columns: calc(var(--t-note) * 2.2) 1fr; column-gap: calc(var(--t-note) * .7); align-items: center; margin-bottom: var(--gap); }
-.notes li img { grid-row: 1 / 3; justify-self: center; width: auto; max-width: 100%; height: calc(var(--t-note) * 2); }
-.notes .hand { image-rendering: pixelated; }
-.notes b { font: 700 var(--t-note) / 1.2 var(--pixel); }
-.notes li span { font-size: var(--t-detail); line-height: 1.25; color: #7a4323; }
+.notes { position: absolute; inset: 15% 8% 26% 8.5%; display: grid; place-items: center; text-align: center; color: #54260f; }
+.notes p { margin: 0; font-size: var(--t-note); line-height: 1.3; text-wrap: balance; }
 .yard[data-pet=dog] [data-only=cat], .yard[data-pet=cat] [data-only=dog] { display: none; }
 .kennel, .switch { cursor: url(assets/cursor-arrow.png) 1 1, auto; cursor: image-set("assets/cursor-arrow.png" 1x, "assets/cursor-arrow-2x.png" 2x) 1 1, auto; }
 .pooh button, .switch button { cursor: url(assets/cursor-hand.png) 9 1, pointer; cursor: image-set("assets/cursor-hand.png" 1x, "assets/cursor-hand-2x.png" 2x) 9 1, pointer; }
@@ -115,7 +106,7 @@ h1 span { color: var(--pink); font-weight: 400; }
 .pooh button { position: absolute; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .head { inset: 0 0 52% 0; }
 .paws { inset: 72% 12% 0 5%; }
-.tail { left: 78%; right: -4%; top: 55%; bottom: 21%; }
+.tail { left: 78%; right: -10%; top: 55%; bottom: 21%; }
 .body { inset: 0; }
 /* Hearts, anger mark and paw around the pet */
 .fx { position: absolute; inset: 0; pointer-events: none; }
@@ -136,12 +127,12 @@ h1 span { color: var(--pink); font-weight: 400; }
 
 /* Dog and cat switch */
 .switch {
-  position: absolute; left: calc(1570 * var(--u)); top: calc(262 * var(--u)); display: flex; width: calc(292 * var(--u)); height: calc(108 * var(--u));
+  position: absolute; left: calc(566 * var(--u)); bottom: calc(441 * var(--u)); display: flex; width: calc(176 * var(--u)); height: calc(66 * var(--u));
   border: max(2px, 4 * var(--u)) solid #000; border-radius: 99px; background: #fff8ee; overflow: hidden;
 }
 .switch button { flex: 1; display: grid; place-items: center; }
 .switch button[aria-pressed=true] { background: #f7a3bd; }
-.switch img { height: calc(68 * var(--u)); width: auto; pointer-events: none; }
+.switch img { height: calc(42 * var(--u)); width: auto; pointer-events: none; }
 .switch button:focus-visible { outline-offset: -5px; border-radius: 99px; }
 
 /* Claw marks over the whole screen */
@@ -189,14 +180,14 @@ h1 span { color: var(--pink); font-weight: 400; }
   .divider { display: none; }
   .bar nav { order: 1; flex: 0 0 100%; overflow-x: auto; border-top: 1px solid #000; scrollbar-width: none; }
   .bar nav a { flex: none; height: 44px; padding: 0 12px; }
-  main { width: auto; max-width: 640px; height: auto; padding: 36px 20px 72px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 12px; justify-items: center; }
+  main { width: auto; max-width: 640px; min-height: 0; padding: 36px 20px 72px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 12px; justify-items: center; }
   h1 { position: static; grid-column: 1 / -1; font-size: var(--t-hero); line-height: 1.15; }
-  .yard { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; }
-  .kennel, .board { position: relative; inset: auto; }
-  .kennel { width: min(100%, 440px); }
-  .board { width: min(100%, 340px); }
-  .switch { position: relative; inset: auto; width: 176px; height: 64px; }
-  .switch img { height: 40px; }
+  .yard { order: 1; grid-column: 1 / -1; justify-self: start; display: grid; grid-template: 1fr auto / 27fr 22fr; gap: 8px; align-items: end; justify-items: center; width: min(100%, 460px); }
+  .kennel, .board, .switch { position: relative; inset: auto; }
+  .kennel { grid-area: 1 / 1 / 3 / 2; width: 100%; }
+  .board { grid-area: 2 / 2; width: 100%; }
+  .switch { grid-area: 1 / 2; width: 112px; height: 44px; }
+  .switch img { height: 28px; }
   .icon { position: relative; inset: auto; width: min(100%, 138px); }
   .icon span { font-size: var(--t-ui); padding-inline: 6px; }
   .work span, .goof span { padding-inline: 14px; }
