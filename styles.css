@@ -27,6 +27,7 @@
 @media (min-width: 1400px) { :root { --t-sign: 36px; --t-note: 20px; --t-hero: 64px; --t-title: 72px; } }
 @media (min-width: 1700px) { :root { --t-ui: 20px; --t-button: 20px; --t-sign: 44px; --t-board: 32px; --t-note: 24px; --t-detail: 20px; --gap: 20px; --t-hero: 80px; --t-title: 88px; } }
 @media (min-width: 2000px) { :root { --t-ui: 24px; --t-sign: 56px; --t-board: 36px; --t-note: 28px; --t-detail: 20px; --t-hero: 100px; } }
+@media (max-width: 1279px) { :root { --t-note: 16px; --gap: 12px; } }
 @media (max-width: 1199px) { :root { --t-sign: 24px; --t-board: 20px; --t-note: 16px; --t-detail: 12px; --gap: 8px; --t-hero: 44px; --t-title: 48px; } }
 @media (max-width: 1000px) { :root { --t-sign: 36px; --t-board: 28px; --t-note: 20px; --t-detail: 16px; --gap: 16px; --t-hero: 56px; --t-title: 56px; } }
 @media (max-width: 700px) { :root { --t-title: 40px; } }
