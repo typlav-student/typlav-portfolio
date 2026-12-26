@@ -25,7 +25,7 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
   height: calc(89 * var(--u));
   padding: 0 calc(34 * var(--u)) 0 calc(195 * var(--u));
   background: #fafafa; border-bottom: 2px solid #000;
-  font: calc(32 * var(--u)) / 1 var(--pixel); color: #000; white-space: nowrap;
+  font: max(14px, 32 * var(--u) - .5rem) / 1 var(--pixel); color: #000; white-space: nowrap;
 }
 .bar button { height: calc(54 * var(--u)); padding: 0 calc(14 * var(--u)); }
 .menus, .bar nav { display: flex; }
@@ -41,7 +41,7 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 main { position: relative; width: calc(2152 * var(--u)); height: calc(1221 * var(--u)); margin: 0 auto; }
 h1 {
   position: absolute; inset: calc(96 * var(--u)) 0 auto; margin: 0;
-  text-align: center; font-size: calc(109 * var(--u)); line-height: calc(142 * var(--u)); font-weight: 700;
+  text-align: center; font-size: max(14px, 109 * var(--u) - .5rem); line-height: calc(142 * var(--u)); font-weight: 700;
 }
 h1 span { color: var(--pink); font-weight: 400; }
 
@@ -51,13 +51,12 @@ h1 span { color: var(--pink); font-weight: 400; }
 .icon span {
   position: relative; padding: calc(12 * var(--u)) calc(13 * var(--u)) calc(15 * var(--u));
   border: max(2px, 5.5 * var(--u)) solid #000; background: #f4e561; color: #000;
-  font: 500 calc(39 * var(--u)) / 1 var(--pixel); white-space: nowrap;
+  font: 500 max(14px, 39 * var(--u) - .5rem) / 1 var(--pixel); white-space: nowrap;
 }
 /* These two drawings have empty space below them, so the plate moves up to touch */
 .contact img { margin-bottom: -9.7%; }
 .goof img { margin-bottom: -7.5%; }
 .work span, .goof span { padding-inline: calc(24 * var(--u)); }
-.services span { padding-inline: calc(5 * var(--u)); }
 @media (hover: hover) { .icon:hover { scale: 1.2; z-index: 2; } }
 .icon:focus-visible { scale: 1.2; z-index: 2; }
 .work     { left: calc(211 * var(--u));  top: calc(220 * var(--u)); }
@@ -72,12 +71,12 @@ h1 span { color: var(--pink); font-weight: 400; }
   border: max(2px, 4 * var(--u)) solid #000; background: var(--lilac); text-align: center;
   display: flex; flex-direction: column;
 }
-.card h2 { margin: calc(30 * var(--u)) 0 0; font-size: calc(54 * var(--u)); line-height: calc(70 * var(--u)); font-weight: 400; letter-spacing: -.025em; color: #000; }
+.card h2 { margin: calc(30 * var(--u)) 0 0; font-size: max(14px, 54 * var(--u) - .5rem); line-height: calc(70 * var(--u)); font-weight: 400; letter-spacing: -.025em; color: #000; }
 .card h2 span { color: var(--pink-deep); }
 .card p {
   flex: 1; display: grid; place-items: center; margin: calc(31 * var(--u)) 0 0;
   padding: 0 calc(40 * var(--u)); background: #000; color: #fff;
-  font-size: calc(32 * var(--u)); line-height: calc(40 * var(--u));
+  font-size: max(14px, 32 * var(--u) - .5rem); line-height: 1.4;
 }
 .pooh {
   position: relative; width: calc(284 * var(--u)); aspect-ratio: 224 / 305;
@@ -94,7 +93,7 @@ h1 span { color: var(--pink); font-weight: 400; }
 /* Message for pages that aren't built yet */
 .toast {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
-  padding: 12px 18px; background: #000; color: #fff; font: 18px/1.2 var(--pixel); white-space: nowrap; visibility: hidden;
+  padding: 12px 18px; background: #000; color: #fff; font: 14px/1.2 var(--pixel); white-space: nowrap; visibility: hidden;
 }
 .toast.on { visibility: visible; }
 
@@ -107,7 +106,7 @@ h1 span { color: var(--pink); font-weight: 400; }
 /* Tablet and phone */
 @media (max-width: 1000px) {
   :root { --u: .6px; }
-  .bar { flex-wrap: wrap; height: auto; padding: 0; font-size: 17px; }
+  .bar { flex-wrap: wrap; height: auto; padding: 0; font-size: 14px; }
   .bar button { height: 44px; padding: 0 9px; }
   .bar .vibes { padding: 0 12px; }
   .logo { position: static; translate: none; padding: 10px 8px 10px 12px; }
@@ -117,13 +116,12 @@ h1 span { color: var(--pink); font-weight: 400; }
   .bar nav { order: 1; flex: 0 0 100%; overflow-x: auto; border-top: 1px solid #000; scrollbar-width: none; }
   .bar nav a { flex: none; height: 44px; padding: 0 12px; }
   main { width: auto; max-width: 640px; height: auto; padding: 36px 20px 72px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 12px; justify-items: center; }
-  h1 { position: static; grid-column: 1 / -1; font-size: clamp(38px, 11vw, 66px); line-height: 1.15; }
+  h1 { position: static; grid-column: 1 / -1; font-size: clamp(30px, 11vw - .5rem, 58px); line-height: 1.15; }
   .card { position: static; grid-column: 1 / -1; width: min(100%, 340px); height: auto; }
-  .card p { padding: 14px 20px; font-size: 18px; line-height: 1.35; }
+  .card p { padding: 14px 20px; font-size: 14px; line-height: 1.35; }
   .icon { position: relative; inset: auto; width: min(100%, 138px); }
-  .icon span { font-size: clamp(19px, 3.6vw, 23px); padding-inline: 6px; }
+  .icon span { font-size: clamp(14px, 3.6vw - .5rem, 15px); padding-inline: 6px; }
   .work span, .goof span { padding-inline: 14px; }
-  .services span { padding-inline: 4px; }
 }
 @media (max-width: 560px) {
   .menus { display: none; }
