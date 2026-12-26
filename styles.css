@@ -95,17 +95,48 @@ h1 span { color: var(--pink); font-weight: 400; }
   padding: 0 calc(40 * var(--u)); background: #000; color: #fff;
   font-size: var(--t-ui); line-height: 1.4;
 }
+.card[data-pet=dog] [data-only=cat], .card[data-pet=cat] [data-only=dog] { display: none; }
+.card, .switch { cursor: url(assets/cursor-arrow.png) 1 1, auto; cursor: image-set("assets/cursor-arrow.png" 1x, "assets/cursor-arrow-2x.png" 2x) 1 1, auto; }
+.pooh button, .switch button { cursor: url(assets/cursor-hand.png) 9 1, pointer; cursor: image-set("assets/cursor-hand.png" 1x, "assets/cursor-hand-2x.png" 2x) 9 1, pointer; }
 .pooh {
   position: relative; width: calc(284 * var(--u)); aspect-ratio: 224 / 305;
   margin: calc(21 * var(--u)) auto 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
-.pooh img { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
-.pooh[data-mood=default] [data-for=default], .pooh[data-mood=happy] [data-for=happy],
-.pooh[data-mood=pet] [data-for=pet], .pooh[data-mood=angry] [data-for=angry] { visibility: visible; }
-.pooh button { position: absolute; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
-.head { inset: 0 0 52% 0; cursor: grab; }
-.tail { left: 78%; right: -3%; top: 55%; bottom: 21%; }
-.pooh[data-mood=pet] .head { cursor: grabbing; }
+.pooh > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; visibility: hidden; pointer-events: none; }
+.pooh > img.on { visibility: visible; }
+/* Click areas */
+.pooh button { position: absolute; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.head { inset: 0 0 52% 0; }
+.paws { inset: 72% 12% 0 5%; }
+.tail { left: 78%; right: -4%; top: 55%; bottom: 21%; }
+.body { inset: 0; }
+/* Hearts, anger mark and paw around the pet */
+.fx { position: absolute; inset: 0; pointer-events: none; }
+.fx img { position: absolute; display: none; }
+.heart { width: 13%; }
+.h1 { left: 101%; top: 2%; }
+.h2 { left: -15%; top: 12%; }
+.h3 { left: 113%; top: 26%; width: 9%; }
+.h4 { left: -20%; top: 38%; width: 9%; }
+.anger { right: -8%; top: -3%; width: 19%; }
+.paw { left: 104%; top: 40%; width: 20%; }
+[data-mood=happy] .heart, [data-mood=angry] .anger, [data-mood=scratch] .anger, [data-mood=shake] .paw { display: block; }
+/* After five pets a small paw shows where to click */
+[data-ready][data-mood=default] .paw { display: block; left: -17%; top: 84%; width: 14%; }
+
+/* Dog and cat switch */
+.switch {
+  position: absolute; left: calc(931 * var(--u)); top: calc(1029 * var(--u)); display: flex; width: calc(292 * var(--u)); height: calc(108 * var(--u));
+  border: max(2px, 4 * var(--u)) solid #000; border-radius: 99px; background: #fff8ee; overflow: hidden;
+}
+.switch button { flex: 1; display: grid; place-items: center; }
+.switch button[aria-pressed=true] { background: #f7a3bd; }
+.switch img { height: calc(68 * var(--u)); width: auto; pointer-events: none; }
+.switch button:focus-visible { outline-offset: -5px; border-radius: 99px; }
+
+/* Claw marks over the whole screen */
+.scratch { position: fixed; inset: 0; z-index: 9; margin: auto; width: min(92vw, 92vh); height: min(92vw, 92vh); pointer-events: none; visibility: hidden; }
+.scratch.on { visibility: visible; }
 
 /* Message for pages that aren't built yet */
 .toast {
@@ -116,8 +147,18 @@ h1 span { color: var(--pink); font-weight: 400; }
 
 @media (prefers-reduced-motion: no-preference) {
   .icon { transition: scale .15s ease-out; }
-  .pooh[data-mood=angry] [data-for=angry] { animation: grr .16s steps(1) 4; }
+  .pooh[data-mood=angry] > .on { animation: grr .16s steps(1) 4; }
+  .pooh[data-mood=scratch] > .on { animation: grr .12s steps(1) 12; }
   @keyframes grr { 0% { transform: translateX(-1.5%); } 50% { transform: translateX(1.5%); } }
+  .pooh[data-mood=shake] > .on { animation: shake .4s steps(1) 5; transform-origin: 50% 100%; }
+  @keyframes shake { 50% { transform: translateY(-1.6%); } }
+  .heart { animation: float .9s steps(5) infinite alternate; }
+  .h2, .h3 { animation-delay: -.45s; }
+  @keyframes float { to { transform: translateY(-45%); } }
+  .paw, .anger { animation: pop .5s steps(3) infinite alternate; }
+  @keyframes pop { to { transform: scale(1.18); } }
+  .scratch.on { animation: slash 2.6s linear; }
+  @keyframes slash { 0% { clip-path: inset(0 0 100% 0); } 9%, 70% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
 }
 
 /* Small laptop windows: give Pooh's caption the full width of its box */
@@ -139,6 +180,8 @@ h1 span { color: var(--pink); font-weight: 400; }
   h1 { position: static; grid-column: 1 / -1; font-size: var(--t-hero); line-height: 1.15; }
   .card { position: static; grid-column: 1 / -1; width: min(100%, 340px); height: auto; }
   .card p { padding: 14px 20px; font-size: var(--t-ui); line-height: 1.35; }
+  .switch { position: relative; inset: auto; grid-column: 1 / -1; margin-top: -14px; width: 176px; height: 64px; }
+  .switch img { height: 40px; }
   .icon { position: relative; inset: auto; width: min(100%, 138px); }
   .icon span { font-size: var(--t-ui); padding-inline: 6px; }
   .work span, .goof span { padding-inline: 14px; }
