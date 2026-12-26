@@ -13,20 +13,24 @@
   /* Text sizes. Every one is a multiple of 4, on every screen. */
   --t-label: 12px;   /* small grey labels */
   --t-text: 16px;    /* reading text, project names, forms */
-  --t-ui: 16px;      /* menu bar, homepage icons, Pooh's caption */
+  --t-ui: 16px;      /* menu bar, homepage icons */
   --t-button: 16px;
   --t-arrow: 20px;
-  --t-sub: 24px;     /* And this is Pooh */
+  --t-sign: 32px;    /* name on the kennel */
+  --t-board: 24px;   /* How to interact? */
+  --t-note: 20px;    /* instruction names */
+  --t-detail: 16px;  /* instruction details */
+  --gap: 16px;
   --t-hero: 56px;    /* Hi :) I'm Lavanya */
   --t-title: 64px;   /* page titles */
 }
-@media (min-width: 1400px) { :root { --t-hero: 64px; --t-title: 72px; } }
-@media (min-width: 1700px) { :root { --t-ui: 20px; --t-button: 20px; --t-sub: 40px; --t-hero: 80px; --t-title: 88px; } }
-@media (min-width: 2000px) { :root { --t-ui: 24px; --t-sub: 44px; --t-hero: 100px; } }
-@media (max-width: 1199px) { :root { --t-sub: 20px; --t-hero: 44px; --t-title: 48px; } }
-@media (max-width: 1000px) { :root { --t-sub: 24px; --t-hero: 56px; --t-title: 56px; } }
+@media (min-width: 1400px) { :root { --t-sign: 36px; --t-note: 20px; --t-hero: 64px; --t-title: 72px; } }
+@media (min-width: 1700px) { :root { --t-ui: 20px; --t-button: 20px; --t-sign: 44px; --t-board: 32px; --t-note: 24px; --t-detail: 20px; --gap: 20px; --t-hero: 80px; --t-title: 88px; } }
+@media (min-width: 2000px) { :root { --t-ui: 24px; --t-sign: 56px; --t-board: 36px; --t-note: 28px; --t-detail: 20px; --t-hero: 100px; } }
+@media (max-width: 1199px) { :root { --t-sign: 24px; --t-board: 20px; --t-note: 16px; --t-detail: 12px; --gap: 8px; --t-hero: 44px; --t-title: 48px; } }
+@media (max-width: 1000px) { :root { --t-sign: 36px; --t-board: 28px; --t-note: 20px; --t-detail: 16px; --gap: 16px; --t-hero: 56px; --t-title: 56px; } }
 @media (max-width: 700px) { :root { --t-title: 40px; } }
-@media (max-width: 560px) { :root { --t-hero: 32px; } }
+@media (max-width: 560px) { :root { --t-hero: 32px; --t-sign: 28px; --t-board: 24px; --gap: 12px; } }
 
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: clip; }
@@ -76,31 +80,31 @@ h1 span { color: var(--pink); font-weight: 400; }
 .work span, .goof span { padding-inline: calc(24 * var(--u)); }
 @media (hover: hover) { .icon:hover { scale: 1.2; z-index: 2; } }
 .icon:focus-visible { scale: 1.2; z-index: 2; }
-.work     { left: calc(211 * var(--u));  top: calc(220 * var(--u)); }
-.services { left: calc(211 * var(--u));  top: calc(609 * var(--u)); }
-.contact  { left: calc(526 * var(--u));  top: calc(420 * var(--u)); }
-.goof     { left: calc(1504 * var(--u)); top: calc(420 * var(--u)); }
+.work     { left: calc(120 * var(--u)); top: calc(230 * var(--u)); }
+.contact  { left: calc(410 * var(--u)); top: calc(400 * var(--u)); }
+.services { left: calc(120 * var(--u)); top: calc(610 * var(--u)); }
+.goof     { left: calc(410 * var(--u)); top: calc(770 * var(--u)); }
 
 /* Pooh */
-.card {
-  position: absolute; left: calc(802 * var(--u)); top: calc(298 * var(--u));
-  width: calc(550 * var(--u)); height: calc(699 * var(--u));
-  border: max(2px, 4 * var(--u)) solid #000; background: var(--lilac); text-align: center;
-  display: flex; flex-direction: column;
-}
-.card h2 { margin: calc(30 * var(--u)) 0 0; font-size: var(--t-sub); line-height: calc(70 * var(--u)); font-weight: 400; letter-spacing: -.025em; color: #000; }
-.card h2 span { color: var(--pink-deep); }
-.card p {
-  flex: 1; display: grid; place-items: center; margin: calc(31 * var(--u)) 0 0;
-  padding: 0 calc(40 * var(--u)); background: #000; color: #fff;
-  font-size: var(--t-ui); line-height: 1.4;
-}
-.card[data-pet=dog] [data-only=cat], .card[data-pet=cat] [data-only=dog] { display: none; }
-.card, .switch { cursor: url(assets/cursor-arrow.png) 1 1, auto; cursor: image-set("assets/cursor-arrow.png" 1x, "assets/cursor-arrow-2x.png" 2x) 1 1, auto; }
+.yard { display: contents; }
+.kennel { position: absolute; left: calc(692 * var(--u)); top: calc(236 * var(--u)); width: calc(769 * var(--u)); }
+.board  { position: absolute; left: calc(1474 * var(--u)); top: calc(400 * var(--u)); width: calc(484 * var(--u)); }
+.house { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
+.kennel h2 { position: absolute; left: 38%; width: 28%; top: 24.4%; translate: 0 -50%; margin: 0; text-align: center; font: 700 var(--t-sign) / 1 var(--pixel); color: #54260f; }
+/* Text on the instruction board */
+.notes { position: absolute; inset: 16.5% 8% 21% 9%; color: #54260f; }
+.notes h3 { margin: 0 0 var(--gap); padding-bottom: calc(var(--gap) * .7); border-bottom: 3px solid #fd7199; text-align: center; font: 700 var(--t-board) / 1 var(--pixel); }
+.notes ul { margin: 0; padding: 0; list-style: none; }
+.notes li { display: grid; grid-template-columns: calc(var(--t-note) * 2.2) 1fr; column-gap: calc(var(--t-note) * .7); align-items: center; margin-bottom: var(--gap); }
+.notes li img { grid-row: 1 / 3; justify-self: center; width: auto; max-width: 100%; height: calc(var(--t-note) * 2); }
+.notes .hand { image-rendering: pixelated; }
+.notes b { font: 700 var(--t-note) / 1.2 var(--pixel); }
+.notes li span { font-size: var(--t-detail); line-height: 1.25; color: #7a4323; }
+.yard[data-pet=dog] [data-only=cat], .yard[data-pet=cat] [data-only=dog] { display: none; }
+.kennel, .switch { cursor: url(assets/cursor-arrow.png) 1 1, auto; cursor: image-set("assets/cursor-arrow.png" 1x, "assets/cursor-arrow-2x.png" 2x) 1 1, auto; }
 .pooh button, .switch button { cursor: url(assets/cursor-hand.png) 9 1, pointer; cursor: image-set("assets/cursor-hand.png" 1x, "assets/cursor-hand-2x.png" 2x) 9 1, pointer; }
 .pooh {
-  position: relative; width: calc(284 * var(--u)); aspect-ratio: 224 / 305;
-  margin: calc(21 * var(--u)) auto 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  position: absolute; left: 30.5%; width: 41.5%; bottom: 8.6%; aspect-ratio: 224 / 305; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .pooh > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; visibility: hidden; pointer-events: none; }
 /* The paw shake drawing is wider than the others, so it reaches past the box. This keeps his head in the same place. */
@@ -131,7 +135,7 @@ h1 span { color: var(--pink); font-weight: 400; }
 
 /* Dog and cat switch */
 .switch {
-  position: absolute; left: calc(931 * var(--u)); top: calc(1029 * var(--u)); display: flex; width: calc(292 * var(--u)); height: calc(108 * var(--u));
+  position: absolute; left: calc(1570 * var(--u)); top: calc(262 * var(--u)); display: flex; width: calc(292 * var(--u)); height: calc(108 * var(--u));
   border: max(2px, 4 * var(--u)) solid #000; border-radius: 99px; background: #fff8ee; overflow: hidden;
 }
 .switch button { flex: 1; display: grid; place-items: center; }
@@ -172,9 +176,6 @@ h1 span { color: var(--pink); font-weight: 400; }
   @keyframes slash { 0% { clip-path: inset(0 0 100% 0); } 9%, 70% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
 }
 
-/* Small laptop windows: give Pooh's caption the full width of its box */
-@media (max-width: 1199px) { .card p { padding: 0 6px; line-height: 1.3; } }
-
 /* Tablet and phone */
 @media (max-width: 1000px) {
   :root { --u: .6px; }
@@ -189,9 +190,11 @@ h1 span { color: var(--pink); font-weight: 400; }
   .bar nav a { flex: none; height: 44px; padding: 0 12px; }
   main { width: auto; max-width: 640px; height: auto; padding: 36px 20px 72px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 12px; justify-items: center; }
   h1 { position: static; grid-column: 1 / -1; font-size: var(--t-hero); line-height: 1.15; }
-  .card { position: static; grid-column: 1 / -1; width: min(100%, 340px); height: auto; }
-  .card p { padding: 14px 20px; font-size: var(--t-ui); line-height: 1.35; }
-  .switch { position: relative; inset: auto; grid-column: 1 / -1; margin-top: -14px; width: 176px; height: 64px; }
+  .yard { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; }
+  .kennel, .board { position: relative; inset: auto; }
+  .kennel { width: min(100%, 440px); }
+  .board { width: min(100%, 340px); }
+  .switch { position: relative; inset: auto; width: 176px; height: 64px; }
   .switch img { height: 40px; }
   .icon { position: relative; inset: auto; width: min(100%, 138px); }
   .icon span { font-size: var(--t-ui); padding-inline: 6px; }
