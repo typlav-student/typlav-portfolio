@@ -45,14 +45,25 @@ h1 {
 }
 h1 span { color: var(--pink); font-weight: 400; }
 
-.icon { position: absolute; width: calc(172 * var(--u)); display: flex; flex-direction: column; align-items: center; }
-.icon img { display: block; width: 100%; height: auto; }
-.icon span { margin-top: calc(31 * var(--u)); padding: calc(4 * var(--u)) calc(10 * var(--u)); font: 500 calc(51 * var(--u)) / 1 var(--pixel); white-space: nowrap; }
-.icon:hover span, .icon:focus-visible span { background: #000; color: #fff; }
-.work     { left: calc(240 * var(--u));  top: calc(242 * var(--u)); }
-.services { left: calc(240 * var(--u));  top: calc(609 * var(--u)); }
-.contact  { left: calc(575 * var(--u));  top: calc(449 * var(--u)); }
-.goof     { left: calc(1533 * var(--u)); top: calc(445 * var(--u)); }
+/* Homepage icons: artwork with a yellow name plate attached underneath */
+.icon { position: absolute; width: calc(230 * var(--u)); display: flex; flex-direction: column; align-items: center; }
+.icon img { display: block; width: 100%; height: auto; margin-bottom: -2.4%; }
+.icon span {
+  position: relative; padding: calc(12 * var(--u)) calc(13 * var(--u)) calc(15 * var(--u));
+  border: max(2px, 5.5 * var(--u)) solid #000; background: #f4e561; color: #000;
+  font: 500 calc(39 * var(--u)) / 1 var(--pixel); white-space: nowrap;
+}
+/* These two drawings have empty space below them, so the plate moves up to touch */
+.contact img { margin-bottom: -9.7%; }
+.goof img { margin-bottom: -7.5%; }
+.work span, .goof span { padding-inline: calc(24 * var(--u)); }
+.services span { padding-inline: calc(5 * var(--u)); }
+@media (hover: hover) { .icon:hover { scale: 1.2; z-index: 2; } }
+.icon:focus-visible { scale: 1.2; z-index: 2; }
+.work     { left: calc(211 * var(--u));  top: calc(220 * var(--u)); }
+.services { left: calc(211 * var(--u));  top: calc(609 * var(--u)); }
+.contact  { left: calc(526 * var(--u));  top: calc(420 * var(--u)); }
+.goof     { left: calc(1504 * var(--u)); top: calc(420 * var(--u)); }
 
 /* Pooh */
 .card {
@@ -88,6 +99,7 @@ h1 span { color: var(--pink); font-weight: 400; }
 .toast.on { visibility: visible; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .icon { transition: scale .15s ease-out; }
   .pooh[data-mood=angry] [data-for=angry] { animation: grr .16s steps(1) 4; }
   @keyframes grr { 0% { transform: translateX(-1.5%); } 50% { transform: translateX(1.5%); } }
 }
@@ -108,8 +120,10 @@ h1 span { color: var(--pink); font-weight: 400; }
   h1 { position: static; grid-column: 1 / -1; font-size: clamp(38px, 11vw, 66px); line-height: 1.15; }
   .card { position: static; grid-column: 1 / -1; width: min(100%, 340px); height: auto; }
   .card p { padding: 14px 20px; font-size: 18px; line-height: 1.35; }
-  .icon { position: static; }
-  .icon span { font-size: 26px; margin-top: 12px; }
+  .icon { position: relative; inset: auto; width: min(100%, 138px); }
+  .icon span { font-size: clamp(19px, 3.6vw, 23px); padding-inline: 6px; }
+  .work span, .goof span { padding-inline: 14px; }
+  .services span { padding-inline: 4px; }
 }
 @media (max-width: 560px) {
   .menus { display: none; }
