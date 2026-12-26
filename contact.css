@@ -4,15 +4,15 @@
 .talk h1 { margin: 0; }
 .talk .lead { max-width: none; margin: calc(37 * var(--u)) calc(-8 * var(--u)) 0 0; }
 .talk dl { margin: calc(45 * var(--u)) 0 0; padding-top: calc(44 * var(--u)); border-top: 1px solid #000; }
-.talk dt, form label { display: block; font: max(12px, 25 * var(--u) - .5rem) / calc(30 * var(--u)) var(--mono); color: #555; text-transform: uppercase; }
-.talk dd { margin: calc(17 * var(--u)) 0 calc(48 * var(--u)); font: max(14px, 34 * var(--u) - .5rem) / calc(40 * var(--u)) var(--pixel); color: #111; }
+.talk dt, form label { display: block; font: var(--t-label) / calc(30 * var(--u)) var(--mono); color: #555; text-transform: uppercase; }
+.talk dd { margin: calc(17 * var(--u)) 0 calc(48 * var(--u)); font: var(--t-text) / calc(40 * var(--u)) var(--pixel); color: #111; }
 
 form { padding: calc(79 * var(--u)) calc(62 * var(--u)) calc(62 * var(--u)); border-left: 1px solid #000; background: #ededed; }
 form label { margin-top: calc(40 * var(--u)); }
 form label:first-child { margin-top: 0; }
 form input, form select, form textarea {
   display: block; width: 100%; height: calc(98 * var(--u)); margin-top: calc(20 * var(--u)); padding: 0 calc(19 * var(--u));
-  border: 1px solid #000; border-radius: 0; background: #fff; color: #111; font: max(14px, 32 * var(--u) - .5rem) / 1.4 var(--sans); letter-spacing: .01em;
+  border: 1px solid #000; border-radius: 0; background: #fff; color: #111; font: var(--t-text) / 1.4 var(--sans); letter-spacing: .01em;
 }
 form ::placeholder { color: #757575; opacity: 1; }
 form select {
@@ -20,7 +20,7 @@ form select {
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right calc(8 * var(--u)) center / calc(20 * var(--u));
 }
 form textarea { height: calc(268 * var(--u)); min-height: 90px; padding: calc(26 * var(--u)) calc(19 * var(--u)); resize: vertical; }
-form p { margin: calc(47 * var(--u)) 0 0; font-size: max(14px, 28 * var(--u) - .5rem); line-height: 1.5; color: #555; }
+form p { margin: calc(47 * var(--u)) 0 0; font-size: var(--t-text); line-height: 1.5; color: #555; }
 form .button { height: auto; margin-top: calc(37 * var(--u)); }
 form .done { margin-top: calc(30 * var(--u)); color: #111; }
 form .done:empty { display: none; }
@@ -28,18 +28,18 @@ form .done a { text-decoration: underline; }
 
 @media (max-width: 1000px) {
   .talk { padding: 28px 20px 12px; }
-  .talk h1 { margin: 0; font-size: clamp(36px, 9vw - .5rem, 60px); }
+  .talk h1 { margin: 0; font-size: var(--t-title); }
   .talk .lead { margin: 14px 0 0; }
   .talk dl { margin-top: 22px; padding-top: 20px; }
-  .talk dt, form label { font-size: 12px; line-height: 1.3; }
-  .talk dd { margin: 6px 0 20px; font-size: 14px; line-height: 1.2; }
+  .talk dt, form label { font-size: var(--t-label); line-height: 1.3; }
+  .talk dd { margin: 6px 0 20px; font-size: var(--t-text); line-height: 1.2; }
   form { padding: 28px 20px 32px; }
   form label { margin-top: 20px; }
   /* 16px stops iPhones zooming in when a field is tapped */
-  form input, form select, form textarea { font-size: 16px; height: 50px; margin-top: 8px; padding: 0 12px; }
+  form input, form select, form textarea { font-size: var(--t-text); height: 50px; margin-top: 8px; padding: 0 12px; }
   form select { padding-right: 36px; background-position: right 12px center; background-size: 12px; }
   form textarea { height: 140px; padding: 12px; }
-  form p { margin-top: 20px; font-size: 14px; }
+  form p { margin-top: 20px; font-size: var(--t-text); }
   form .button { margin-top: 20px; }
 }
 @media (max-width: 700px) {

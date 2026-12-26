@@ -9,7 +9,24 @@
   --lilac: #e8e6fb;
   --pixel: "Pixelify Sans", "Courier New", monospace;
   --sans: "DM Sans", system-ui, sans-serif;
+
+  /* Text sizes. Every one is a multiple of 4, on every screen. */
+  --t-label: 12px;   /* small grey labels */
+  --t-text: 16px;    /* reading text, project names, forms */
+  --t-ui: 16px;      /* menu bar, homepage icons, Pooh's caption */
+  --t-button: 16px;
+  --t-arrow: 20px;
+  --t-sub: 24px;     /* And this is Pooh */
+  --t-hero: 56px;    /* Hi :) I'm Lavanya */
+  --t-title: 64px;   /* page titles */
 }
+@media (min-width: 1400px) { :root { --t-hero: 64px; --t-title: 72px; } }
+@media (min-width: 1700px) { :root { --t-ui: 20px; --t-button: 20px; --t-sub: 40px; --t-hero: 80px; --t-title: 88px; } }
+@media (min-width: 2000px) { :root { --t-ui: 24px; --t-sub: 44px; --t-hero: 100px; } }
+@media (max-width: 1199px) { :root { --t-sub: 20px; --t-hero: 44px; --t-title: 48px; } }
+@media (max-width: 1000px) { :root { --t-sub: 24px; --t-hero: 56px; --t-title: 56px; } }
+@media (max-width: 700px) { :root { --t-title: 40px; } }
+@media (max-width: 560px) { :root { --t-hero: 32px; } }
 
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: clip; }
@@ -25,7 +42,7 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
   height: calc(89 * var(--u));
   padding: 0 calc(34 * var(--u)) 0 calc(195 * var(--u));
   background: #fafafa; border-bottom: 2px solid #000;
-  font: max(14px, 32 * var(--u) - .5rem) / 1 var(--pixel); color: #000; white-space: nowrap;
+  font: var(--t-ui) / 1 var(--pixel); color: #000; white-space: nowrap;
 }
 .bar button { height: calc(54 * var(--u)); padding: 0 calc(14 * var(--u)); }
 .menus, .bar nav { display: flex; }
@@ -41,7 +58,7 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 main { position: relative; width: calc(2152 * var(--u)); height: calc(1221 * var(--u)); margin: 0 auto; }
 h1 {
   position: absolute; inset: calc(96 * var(--u)) 0 auto; margin: 0;
-  text-align: center; font-size: max(14px, 109 * var(--u) - .5rem); line-height: calc(142 * var(--u)); font-weight: 700;
+  text-align: center; font-size: var(--t-hero); line-height: calc(142 * var(--u)); font-weight: 700;
 }
 h1 span { color: var(--pink); font-weight: 400; }
 
@@ -51,7 +68,7 @@ h1 span { color: var(--pink); font-weight: 400; }
 .icon span {
   position: relative; padding: calc(12 * var(--u)) calc(13 * var(--u)) calc(15 * var(--u));
   border: max(2px, 5.5 * var(--u)) solid #000; background: #f4e561; color: #000;
-  font: 500 max(14px, 39 * var(--u) - .5rem) / 1 var(--pixel); white-space: nowrap;
+  font: 500 var(--t-ui) / 1 var(--pixel); white-space: nowrap;
 }
 /* These two drawings have empty space below them, so the plate moves up to touch */
 .contact img { margin-bottom: -9.7%; }
@@ -71,12 +88,12 @@ h1 span { color: var(--pink); font-weight: 400; }
   border: max(2px, 4 * var(--u)) solid #000; background: var(--lilac); text-align: center;
   display: flex; flex-direction: column;
 }
-.card h2 { margin: calc(30 * var(--u)) 0 0; font-size: max(14px, 54 * var(--u) - .5rem); line-height: calc(70 * var(--u)); font-weight: 400; letter-spacing: -.025em; color: #000; }
+.card h2 { margin: calc(30 * var(--u)) 0 0; font-size: var(--t-sub); line-height: calc(70 * var(--u)); font-weight: 400; letter-spacing: -.025em; color: #000; }
 .card h2 span { color: var(--pink-deep); }
 .card p {
   flex: 1; display: grid; place-items: center; margin: calc(31 * var(--u)) 0 0;
   padding: 0 calc(40 * var(--u)); background: #000; color: #fff;
-  font-size: max(14px, 32 * var(--u) - .5rem); line-height: 1.4;
+  font-size: var(--t-ui); line-height: 1.4;
 }
 .pooh {
   position: relative; width: calc(284 * var(--u)); aspect-ratio: 224 / 305;
@@ -93,7 +110,7 @@ h1 span { color: var(--pink); font-weight: 400; }
 /* Message for pages that aren't built yet */
 .toast {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
-  padding: 12px 18px; background: #000; color: #fff; font: 14px/1.2 var(--pixel); white-space: nowrap; visibility: hidden;
+  padding: 12px 18px; background: #000; color: #fff; font: var(--t-text)/1.2 var(--pixel); white-space: nowrap; visibility: hidden;
 }
 .toast.on { visibility: visible; }
 
@@ -103,10 +120,13 @@ h1 span { color: var(--pink); font-weight: 400; }
   @keyframes grr { 0% { transform: translateX(-1.5%); } 50% { transform: translateX(1.5%); } }
 }
 
+/* Small laptop windows: give Pooh's caption the full width of its box */
+@media (max-width: 1199px) { .card p { padding: 0 6px; line-height: 1.3; } }
+
 /* Tablet and phone */
 @media (max-width: 1000px) {
   :root { --u: .6px; }
-  .bar { flex-wrap: wrap; height: auto; padding: 0; font-size: 14px; }
+  .bar { flex-wrap: wrap; height: auto; padding: 0; font-size: var(--t-ui); }
   .bar button { height: 44px; padding: 0 9px; }
   .bar .vibes { padding: 0 12px; }
   .logo { position: static; translate: none; padding: 10px 8px 10px 12px; }
@@ -116,11 +136,11 @@ h1 span { color: var(--pink); font-weight: 400; }
   .bar nav { order: 1; flex: 0 0 100%; overflow-x: auto; border-top: 1px solid #000; scrollbar-width: none; }
   .bar nav a { flex: none; height: 44px; padding: 0 12px; }
   main { width: auto; max-width: 640px; height: auto; padding: 36px 20px 72px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 12px; justify-items: center; }
-  h1 { position: static; grid-column: 1 / -1; font-size: clamp(30px, 11vw - .5rem, 58px); line-height: 1.15; }
+  h1 { position: static; grid-column: 1 / -1; font-size: var(--t-hero); line-height: 1.15; }
   .card { position: static; grid-column: 1 / -1; width: min(100%, 340px); height: auto; }
-  .card p { padding: 14px 20px; font-size: 14px; line-height: 1.35; }
+  .card p { padding: 14px 20px; font-size: var(--t-ui); line-height: 1.35; }
   .icon { position: relative; inset: auto; width: min(100%, 138px); }
-  .icon span { font-size: clamp(14px, 3.6vw - .5rem, 15px); padding-inline: 6px; }
+  .icon span { font-size: var(--t-ui); padding-inline: 6px; }
   .work span, .goof span { padding-inline: 14px; }
 }
 @media (max-width: 560px) {

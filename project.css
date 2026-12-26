@@ -16,8 +16,8 @@ main { padding-top: calc(80 * var(--u)); }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid #000; }
 .facts div { padding: calc(32 * var(--u)) calc(16 * var(--u)) calc(30 * var(--u)) calc(31 * var(--u)); }
 .facts div + div { border-left: 1px solid #000; }
-.facts dt { font: max(12px, 25 * var(--u) - .5rem) / 1.2 var(--mono); color: #555; text-transform: uppercase; }
-.facts dd { margin: calc(20 * var(--u)) 0 0; font: max(14px, 32 * var(--u) - .5rem) / 1.17 var(--pixel); color: #111; }
+.facts dt { font: var(--t-label) / 1.2 var(--mono); color: #555; text-transform: uppercase; }
+.facts dd { margin: calc(20 * var(--u)) 0 0; font: var(--t-text) / 1.17 var(--pixel); color: #111; }
 
 /* Scrollable preview: carries on scrolling the page once it reaches either end */
 .preview { height: min(82vh, 1400 * var(--u)); overflow-y: auto; border-bottom: 1px solid #000; background: #fff; scrollbar-width: thin; scrollbar-color: #000 #ededed; }
@@ -31,16 +31,16 @@ main { padding-top: calc(80 * var(--u)); }
 .slides:focus-visible { outline-offset: -3px; }
 .slides li { flex: 0 0 100%; min-width: 0; aspect-ratio: 1754 / 1134; scroll-snap-align: start; scroll-snap-stop: always; }
 .slides img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.empty { display: grid; place-items: center; height: 100%; color: #eaebd6; font: max(14px, 48 * var(--u) - .5rem) / 1 var(--pixel); }
+.empty { display: grid; place-items: center; height: 100%; color: #eaebd6; font: var(--t-text) / 1 var(--pixel); }
 .arrow {
   position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: calc(96 * var(--u)); height: calc(96 * var(--u)); padding: 0;
-  border: max(2px, 4 * var(--u)) solid #000; background: #fff; color: #000; box-shadow: calc(6 * var(--u)) calc(6 * var(--u)) 0 #000; font: max(16px, 48 * var(--u) - .5rem) / 1 var(--sans);
+  border: max(2px, 4 * var(--u)) solid #000; background: #fff; color: #000; box-shadow: calc(6 * var(--u)) calc(6 * var(--u)) 0 #000; font: var(--t-arrow) / 1 var(--sans);
 }
 .arrow:hover { background: #000; color: #fff; }
 .prev { left: calc(24 * var(--u)); }
 .next { right: calc(24 * var(--u)); }
 .strip { display: flex; justify-content: space-between; align-items: center; height: calc(133 * var(--u)); padding: 0 calc(49 * var(--u)); border-bottom: max(2px, 4 * var(--u)) solid #000; }
-.caption { font: max(14px, 36 * var(--u) - .5rem) / 1.1 var(--pixel); color: #111; }
+.caption { font: var(--t-text) / 1.1 var(--pixel); color: #111; }
 .dots { display: flex; gap: calc(8 * var(--u)); }
 .dots button { display: grid; place-items: center; width: calc(88 * var(--u)); height: calc(88 * var(--u)); }
 .dots button::before { content: ""; width: calc(16 * var(--u)); height: calc(16 * var(--u)); background: #111; }
@@ -51,41 +51,41 @@ main { padding-top: calc(80 * var(--u)); }
 /* Video */
 .film { margin: 0; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 2232 / 1490; background: #000; object-fit: contain; }
-.film figcaption { padding: calc(29 * var(--u)) calc(50 * var(--u)); border-bottom: max(2px, 4 * var(--u)) solid #000; font-size: max(14px, 28 * var(--u) - .5rem); line-height: 1.63; color: #555; }
+.film figcaption { padding: calc(29 * var(--u)) calc(50 * var(--u)); border-bottom: max(2px, 4 * var(--u)) solid #000; font-size: var(--t-text); line-height: 1.63; color: #555; }
 
-.more { display: flex; justify-content: space-between; align-items: center; height: calc(88 * var(--u)); padding: 0 calc(42 * var(--u)); font: max(14px, 36 * var(--u) - .5rem) / 1 var(--pixel); color: #111; }
+.more { display: flex; justify-content: space-between; align-items: center; height: calc(88 * var(--u)); padding: 0 calc(42 * var(--u)); font: var(--t-text) / 1 var(--pixel); color: #111; }
 .more a { padding: calc(8 * var(--u)); }
 .more a:hover { background: #000; color: #fff; }
 
 .cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: calc(217 * var(--u)); padding: calc(40 * var(--u)) calc(50 * var(--u)); background: #ededed; }
-.cta h2 { margin: 0; font-size: max(17px, 39 * var(--u) - .5rem); line-height: 1.28; color: #111; }
-.cta p { margin: calc(17 * var(--u)) 0 0; font-size: max(14px, 28 * var(--u) - .5rem); line-height: 1.6; color: #555; }
+.cta h2 { margin: 0; font-size: var(--t-text); line-height: 1.28; color: #111; }
+.cta p { margin: calc(17 * var(--u)) 0 0; font-size: var(--t-text); line-height: 1.6; color: #555; }
 @media (max-width: 1000px) {
   main { padding-top: 28px; }
   .window { width: 100%; left: 0; }
   .intro { padding: 28px 20px 24px; }
-  .intro h1 { margin: 16px 0 0; font-size: clamp(40px, 9vw - .5rem, 60px); }
+  .intro h1 { margin: 16px 0 0; font-size: var(--t-title); }
   .intro .lead { margin: 14px 0 0; }
   .facts { grid-template-columns: 1fr .75fr 1.25fr; }
   .facts div { padding: 16px 8px 16px 12px; }
-  .facts dt { font-size: 11px; }
-  .facts dd { margin-top: 8px; font-size: 14px; }
-  .arrow { width: 44px; height: 44px; font-size: 16px; }
+  .facts dt { font-size: var(--t-label); }
+  .facts dd { margin-top: 8px; font-size: var(--t-text); }
+  .arrow { width: 44px; height: 44px; font-size: var(--t-arrow); }
   .prev { left: 10px; }
   .next { right: 10px; }
   .strip { height: auto; padding: 8px 12px; }
-  .film figcaption { padding: 14px 20px; font-size: 14px; line-height: 1.5; }
+  .film figcaption { padding: 14px 20px; font-size: var(--t-text); line-height: 1.5; }
   .dots button { width: 40px; height: 44px; }
-  .more { height: 56px; padding: 0 12px; font-size: 14px; }
+  .more { height: 56px; padding: 0 12px; font-size: var(--t-text); }
   .more a { padding: 8px; }
   .cta { flex-wrap: wrap; padding: 24px 20px 30px; }
-  .cta p { margin-top: 6px; font-size: 14px; }
+  .cta p { margin-top: 6px; font-size: var(--t-text); }
 }
 @media (max-width: 700px) {
   .hero { display: block; min-height: 0; }
   .cover { display: block; height: auto; contain: none; border: 0; border-top: 1px solid #000; }
   .preview { height: 70vh; }
-  .arrow { width: 36px; height: 36px; font-size: 16px; }
+  .arrow { width: 36px; height: 36px; font-size: var(--t-arrow); }
   .arrow::before { content: ""; position: absolute; inset: -6px; }
   .strip { flex-direction: column; align-items: stretch; gap: 4px; }
   .caption { padding: 8px; }
