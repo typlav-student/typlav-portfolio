@@ -121,7 +121,7 @@ h1 span { color: var(--pink); font-weight: 400; }
 .anger { right: -8%; top: -3%; width: 19%; }
 .paw { left: 104%; top: 40%; width: 20%; }
 [data-mood=happy] .heart, [data-mood=angry] .anger, [data-mood=scratch] .anger, [data-mood=shake] .paw { display: block; }
-/* After five pets a small paw shows where to click */
+/* After three pets a small paw shows where to click */
 [data-ready][data-mood=default] .paw { display: block; left: -17%; top: 84%; width: 14%; }
 
 /* Dog and cat switch */

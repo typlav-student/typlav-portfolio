@@ -1,9 +1,9 @@
 // The homepage pets. Everything happens on a click or tap, never on hover.
-// Dog: head = happy. After 5 pets, a click on his paws = handshake. Tail = angry.
-// Cat: any click = angry. After 5 clicks, the next one = scratches the screen.
+// Dog: head = happy. After 3 pets, a click on his paws = handshake. Tail = angry.
+// Cat: any click = angry. After 3 clicks, the next one = scratches the screen.
 {
-  const PETS_BEFORE_PAW = 5;
-  const CLICKS_BEFORE_SCRATCH = 5;
+  const PETS_BEFORE_PAW = 3;
+  const CLICKS_BEFORE_SCRATCH = 3;
   const LASTS = { happy: 1800, shake: 2600, angry: 1800, scratch: 2600 }; // milliseconds
   const SAYS = {
     'dog-happy': 'Pooh is happy', 'dog-shake': 'Pooh shakes your hand', 'dog-angry': 'Pooh is angry',
