@@ -38,8 +38,8 @@
   <section class="yard" id="card" data-pet="dog" aria-label="Lavanya’s pets">
     <div class="kennel">
       <img class="house" src="assets/kennel.png" width="866" height="942" alt="" draggable="false">
-      <h2 data-only="dog"><span class="sr">And this is </span>Pooh</h2>
-      <h2 data-only="cat"><span class="sr">And this is </span>Kitty</h2>
+      <span class="sign" data-only="dog" aria-hidden="true">Pooh</span>
+      <span class="sign" data-only="cat" aria-hidden="true">Kitty</span>
       <div class="pooh" id="pet" data-mood="default">
         <!-- To change a drawing, replace its file in assets. Dog drawings are 224 x 305, cat drawings 200 x 256 (or the same shape, larger). -->
         <img class="on" data-for="dog-default" src="assets/pooh-default.svg" alt="Pooh, a pixel-art puppy with a red bow" draggable="false">
@@ -70,8 +70,8 @@
     <div class="board">
       <img class="house" src="assets/board.png" width="545" height="757" alt="" draggable="false">
       <div class="notes">
-        <p data-only="dog">You can pet him and he might pawshake if you're lucky :) but don't touch his tail!</p>
-        <p data-only="cat">She doesn't do cuddles. Touch her if you dare, but don't push your luck.</p>
+        <div data-only="dog"><h2>This is Pooh</h2><p>You can pet him and he might pawshake if you're lucky :) but don't touch his tail!</p></div>
+        <div data-only="cat"><h2>This is Kitty</h2><p>She doesn't do cuddles. Touch her if you dare, but don't push your luck.</p></div>
       </div>
     </div>
   </section>

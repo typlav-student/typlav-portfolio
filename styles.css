@@ -24,6 +24,7 @@
 @media (min-width: 1400px) { :root { --t-hero: 64px; --t-title: 72px; } }
 @media (min-width: 1700px) { :root { --t-ui: 20px; --t-button: 20px; --t-sign: 28px; --t-note: 20px; --t-hero: 80px; --t-title: 88px; } }
 @media (min-width: 2000px) { :root { --t-ui: 24px; --t-sign: 32px; --t-note: 24px; --t-hero: 100px; } }
+@media (max-width: 1279px) { :root { --t-note: 12px; } }
 @media (max-width: 1199px) { :root { --t-sign: 16px; --t-note: 12px; --t-hero: 44px; --t-title: 48px; } }
 @media (max-width: 1000px) { :root { --t-sign: 20px; --t-note: 16px; --t-hero: 56px; --t-title: 56px; } }
 @media (max-width: 700px) { :root { --t-title: 40px; } }
@@ -88,9 +89,10 @@ h1 span { color: var(--pink); font-weight: 400; }
 .kennel { position: absolute; left: calc(40 * var(--u)); bottom: calc(24 * var(--u)); width: calc(461 * var(--u)); }
 .board  { position: absolute; left: calc(509 * var(--u)); bottom: calc(24 * var(--u)); width: calc(290 * var(--u)); }
 .house { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
-.kennel h2 { position: absolute; left: 38%; width: 28%; top: 24.4%; translate: 0 -50%; margin: 0; text-align: center; font: 700 var(--t-sign) / 1 var(--pixel); color: #54260f; }
+.sign { position: absolute; left: 38%; width: 28%; top: 24.4%; translate: 0 -50%; margin: 0; text-align: center; font: 700 var(--t-sign) / 1 var(--pixel); color: #54260f; }
 /* Text on the instruction board */
 .notes { position: absolute; inset: 15% 8% 26% 8.5%; display: grid; place-items: center; text-align: center; color: #54260f; }
+.notes h2 { margin: 0 0 .3em; font-size: calc(var(--t-note) + 4px); line-height: 1.2; font-weight: 700; }
 .notes p { margin: 0; font-size: var(--t-note); line-height: 1.3; text-wrap: balance; }
 .yard[data-pet=dog] [data-only=cat], .yard[data-pet=cat] [data-only=dog] { display: none; }
 .kennel, .switch { cursor: url(assets/cursor-arrow.png) 1 1, auto; cursor: image-set("assets/cursor-arrow.png" 1x, "assets/cursor-arrow-2x.png" 2x) 1 1, auto; }
